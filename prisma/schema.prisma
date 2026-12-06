@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id               String            @id @default(uuid())
+  email            String            @unique
+  name             String
+  passwordHash     String
+  currentStreak    Int               @default(0)
+  longestStreak    Int               @default(0)
+  lastFocusDate    DateTime?
+  defaultFocusMins Int               @default(25)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  pomodoroSessions PomodoroSession[]
+  tasks            Task[]
+}
+
+model Task {
+  id                 String            @id @default(uuid())
+  title              String
+  description        String?
+  isCompleted        Boolean           @default(false)
+  priority           Priority          @default(MEDIUM)
+  dueDate            DateTime?
+  position           Int               @default(0)
+  estimatedPomodoros Int               @default(1)
+  completedPomodoros Int               @default(0)
+  userId             String
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+  pomodoroSessions   PomodoroSession[]
+  subtasks           Subtask[]
+  user               User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isCompleted])
+}
+
+model Subtask {
+  id          String   @id @default(uuid())
+  title       String
+  isCompleted Boolean  @default(false)
+  position    Int      @default(0)
+  taskId      String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  task        Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@index([taskId])
+}
+
+model PomodoroSession {
+  id              String        @id @default(uuid())
+  durationMinutes Int           @default(25)
+  status          SessionStatus @default(IN_PROGRESS)
+  startedAt       DateTime      @default(now())
+  endedAt         DateTime?
+  userId          String
+  taskId          String?
+  task            Task?         @relation(fields: [taskId], references: [id])
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, startedAt])
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum SessionStatus {
+  IN_PROGRESS
+  COMPLETED
+  INTERRUPTED
+}
