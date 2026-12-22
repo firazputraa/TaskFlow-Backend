@@ -68,16 +68,16 @@ backendTaskflow/
 │   └── schema.prisma         # Skema database Prisma (format Prisma 7)
 ├── src/
 │   ├── controllers/          # Layer penerima request & pengirim response HTTP
-│   │   ├── auth.controller.ts
-│   │   ├── task.controller.ts
+│   │   ├── auth-controller.ts
+│   │   ├── task-controller.ts
 │   │   └── pomodoro.controller.ts
 │   ├── services/             # Layer logika bisnis & query Prisma
-│   │   ├── auth.service.ts
-│   │   ├── task.service.ts
-│   │   └── pomodoro.service.ts
+│   │   ├── auth-service.ts
+│   │   ├── task-service.ts
+│   │   └── pomodoro-service.ts
 │   ├── middlewares/          # Autentikasi JWT & global error handler
-│   │   ├── auth.middleware.ts
-│   │   └── error.middleware.ts
+│   │   ├── auth-middleware.ts
+│   │   └── error-middleware.ts
 │   ├── utils/                # Custom error classes & helper JWT
 │   │   ├── errors.ts
 │   │   └── jwt.ts
