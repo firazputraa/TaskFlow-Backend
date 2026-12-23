@@ -7,6 +7,7 @@ import {
   ConflictError,
   NotFoundError,
 } from "../utils/errors";
+import { generateTaskFlowId } from "../utils/id";
 
 export const registerUser = async (
   name: string,
@@ -32,6 +33,7 @@ export const registerUser = async (
   const passwordHash = await bcrypt.hash(password, 10);
   const user = await prisma.user.create({
     data: {
+      id: generateTaskFlowId(),
       name,
       email,
       passwordHash,
@@ -56,21 +58,24 @@ export const registerUser = async (
 
 export const loginUser = async (email: string, password: string) => {
   const cleanEmail = typeof email === "string" ? email.trim() : "";
-  if (!cleanEmail || !password) {
-    throw new BadRequestError("Email and Password are required");
+  if (
+    typeof password !== "string" ||
+    password.length < 6 ||
+    password.length > 72
+  ) {
+    throw new BadRequestError(
+      "Password must be a string between 6 and 72 characters",
+    );
   }
 
-  const user = await prisma.user.findUnique({
-    where: {
-      email: cleanEmail,
-    },
-  });
+  const user = await prisma.user.findUnique({ where: { email: cleanEmail } });
   if (!user) {
-    throw new BadRequestError("Invalid credentials: User not found");
+    throw new UnauthorizedError("Invalid email or password");
   }
-  const isPasswordvalid = await bcrypt.compare(password, user.passwordHash);
-  if (!isPasswordvalid) {
-    throw new BadRequestError("Invalid password");
+
+  const isPasswordValid = await bcrypt.compare(password, user.passwordHash);
+  if (!isPasswordValid) {
+    throw new UnauthorizedError("Invalid email or password");
   }
 
   const token = generateToken({
