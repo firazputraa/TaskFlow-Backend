@@ -237,22 +237,21 @@ Authorization: Bearer <token_jwt>
 | Method | Endpoint | Auth | Deskripsi |
 | :--- | :--- | :--- | :--- |
 | `GET` | `/health` | Publik | Cek status server |
-| `POST` | `/api/auth/register` | Publik | Daftar akun baru (`name`, `email`, `password`) |
-| `POST` | `/api/auth/login` | Publik | Login & mendapatkan token JWT |
-| `GET` | `/api/auth/me` | JWT | Ambil profil & data *daily streak* pengguna |
-| `PATCH` | `/api/auth/me` | JWT | Ubah `name` atau `defaultFocusMins` |
-| `GET` | `/api/tasks` | JWT | Ambil seluruh tugas beserta `subtaskProgress` |
-| `GET` | `/api/tasks/:id` | JWT | Ambil detail satu tugas |
-| `POST` | `/api/tasks` | JWT | Buat tugas baru (opsional array `subtasks`) |
-| `PATCH` | `/api/tasks/:id` | JWT | Edit tugas, `dueDate`, prioritas, atau `isCompleted` |
-| `DELETE` | `/api/tasks/:id` | JWT | Hapus tugas beserta seluruh sub-tugasnya |
-| `POST` | `/api/tasks/:id/subtasks` | JWT | Tambah satu sub-tugas pada tugas tertentu |
-| `PATCH` | `/api/subtasks/:subtaskId/toggle` | JWT | Ubah status centang sub-tugas |
-| `DELETE` | `/api/subtasks/:subtaskId` | JWT | Hapus satu sub-tugas |
-| `GET` | `/api/pomodoro/history` | JWT | Ambil 50 riwayat sesi Pomodoro terbaru |
-| `POST` | `/api/pomodoro/start` | JWT | Mulai sesi fokus (`taskId`, `durationMinutes`) |
-| `PATCH` | `/api/pomodoro/:sessionId/complete` | JWT | Selesaikan sesi & perbarui *daily streak* |
-| `PATCH` | `/api/pomodoro/:sessionId/interrupt` | JWT | Tandai sesi terhenti saat di-*reset* |
+| `POST` | `/auth/register` | Publik | Daftar akun baru (`name`, `email`, `password`) |
+| `POST` | `/auth/login` | Publik | Login & mendapatkan token JWT |
+| `GET` | `/auth/me` | JWT | Ambil profil & data *daily streak* pengguna |
+| `PATCH` | `/auth/me` | JWT | Ubah `name` atau `defaultFocusMins` |
+| `GET` | `/tasks` | JWT | Ambil seluruh tugas beserta `subtaskProgress` |
+| `GET` | `/tasks/:id` | JWT | Ambil detail satu tugas |
+| `POST` | `/tasks` | JWT | Buat tugas baru (opsional array `subtasks`) |
+| `PATCH` | `/tasks/:id` | JWT | Edit tugas, `dueDate`, prioritas, atau `isCompleted` |
+| `DELETE` | `/tasks/:id` | JWT | Hapus tugas beserta seluruh sub-tugasnya |
+| `PATCH` | `/subtasks/:subtaskId/toggle` | JWT | Ubah status centang sub-tugas |
+| `DELETE` | `/subtasks/:subtaskId` | JWT | Hapus satu sub-tugas |
+| `GET` | `/pomodoro/history` | JWT | Ambil 50 riwayat sesi Pomodoro terbaru |
+| `POST` | `/pomodoro/start` | JWT | Mulai sesi fokus (`taskId`, `durationMinutes`) |
+| `PATCH` | `/pomodoro/:sessionId/complete` | JWT | Selesaikan sesi & perbarui *daily streak* |
+| `PATCH` | `/pomodoro/:sessionId/interrupt` | JWT | Tandai sesi terhenti saat di-*reset* |
 
 ### Contoh Payload Register (`POST /api/auth/register`)
 
